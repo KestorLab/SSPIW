@@ -9,47 +9,9 @@ namespace SSPIW;
 
 public class SSPIW
 {
-  //protected static string file_name1 { get; set; }
+  public static byte OutputMode = (byte)OutputType.None;
   public static List<byte> last_errors_code = new List<byte> { };
-  //protected static object file_data1 { get; set; }
-
-  public static byte Save(string file_name, object file_data, string path)
-  {
-    try
-    {
-      
-      file_name = file_name.Trim();
-      string normaldir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
-      string tocnodir = Path.Combine(normaldir, file_name);
-      try
-      {
-        JsonSerializerOptions serializerOptions = new JsonSerializerOptions()
-        {
-          Encoder = JavaScriptEncoder.Create(UnicodeRanges.All),
-          WriteIndented = true
-        };
-        Directory.CreateDirectory(normaldir);
-        string contents = JsonSerializer.Serialize<object>(file_data, serializerOptions);
-        File.WriteAllText(tocnodir, contents);
-        return 0;
-      }
-      catch
-      {
-        Console.ForegroundColor = ConsoleColor.DarkRed;
-        Console.WriteLine("SSPIW: Ошибка сохранения!");
-        Console.ResetColor();
-        return 1;
-      }
-    }
-    catch
-    {
-      Console.ForegroundColor = ConsoleColor.DarkRed;
-      Console.WriteLine("SSPIW: Ошибка передачи данных!");
-      Console.ResetColor();
-      return 2;
-    }
-  }
-
+  
   public static T Load<T>(string path, string file_name)
   {
     try
@@ -71,10 +33,8 @@ public class SSPIW
       return default (T);
     }
   }
-  public static void SaveNeW(string file_name, object file_data, string path, bool error_write)
+  public static void Save(string file_name, object file_data, string path)
   {
-     
-    
     try
     {
       string normaldir;
@@ -116,34 +76,66 @@ public class SSPIW
       }
       catch
       {
-        if (error_write)
+        switch (OutputMode)
         {
-          Console.ForegroundColor = ConsoleColor.DarkRed;
-          Console.WriteLine("SSPIW: Ошибка сохранения!");
-          last_errors_code.Insert(0, 1);
-          Console.ResetColor();
-        } else if (!error_write)
-        {
-          last_errors_code.Insert(0, 1);
+          case (byte)OutputType.ConsoleAndList:
+          {
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.WriteLine("SSPIW: Ошибка передачи данных!");
+            Console.ResetColor();
+            last_errors_code.Insert(0, 2);
+            break;
+          }
+          case (byte)OutputType.List:
+          {
+            last_errors_code.Insert(0, 2);
+            break;
+          }
+          case (byte)OutputType.None:
+          {
+            break;
+          }
         }
-        
         
       }
     }
     catch
     {
-      if (error_write)
+      switch (OutputMode)
       {
-        Console.ForegroundColor = ConsoleColor.DarkRed;
-        Console.WriteLine("SSPIW: Ошибка передачи данных!");
-        Console.ResetColor();
-        last_errors_code.Insert(0, 2);
-      } else if (!error_write) {
-        last_errors_code.Insert(0, 2);
-      } 
-      
-       
-      
+        case (byte)OutputType.ConsoleAndList:
+        {
+          Console.ForegroundColor = ConsoleColor.DarkRed;
+          Console.WriteLine("SSPIW: Ошибка передачи данных!");
+          Console.ResetColor();
+          last_errors_code.Insert(0, 2);
+          break;
+        }
+        case (byte)OutputType.List:
+        {
+          last_errors_code.Insert(0, 2);
+          break;
+        }
+        case (byte)OutputType.None:
+        {
+          break;
+        }
+      }
+
+
     }
+
+  
+    
   }
+  /// <summary>
+  /// Задаёт в OutputMode
+  /// </summary>
+  public enum OutputType : byte
+  {
+    None = 0,
+    List = 1,
+    ConsoleAndList = 2,
+  }
+  
 }
