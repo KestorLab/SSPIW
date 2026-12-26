@@ -13,7 +13,7 @@
 	<PackageLicenseExpression>MIT</PackageLicenseExpression>
 	<RepositoryUrl>https://github.com/KestorLab/SSPIW</RepositoryUrl>
 	<RepositoryType>git</RepositoryType>
-	<PackageReleaseNotes> Поправленна ошибка путей, она не влияла на работу, но надёжность наше всё </PackageReleaseNotes>
+	<PackageReleaseNotes> Измененна документация, Изменён способ выбора выхода ошибок</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
 	<None Include="README.md" Pack="true" PackagePath="\" />

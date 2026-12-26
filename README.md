@@ -1,3 +1,41 @@
-Это библиотека была создана джуниром для джуниоров что бы каждый раз не писать огромное количество кода и терять драгоценное время. ПРИМЕР КОДА
+# SSPIW
+## Save System Player.json Info.json World.json (пожалуйста не называйте его как SSPI Wrapper)
+### Предисловие
+> [!NOTE]
+> Библиотека не созданна для больших и серьёзных проектов, она созданна для облегчения жизни мелких проектов людей которые только учат C# и другие .NET языки
 
-Сохранение json: SSPIW005.Save("(название файла или переменная как хотите).json", yourdata, "(путь ИЗ папки с проэктом типо Папка_проэкта/ваша папка/папка и т.д (папки создаются автоматически) )" переваривает все типы данных ведь дата работает через обьекты Загрузка json Работает через обьекты тоже Загрузка ЧИСЛА: int (имя переменной) = SSPIW005.Load<int>("(имя файла для загрузки).json"); Загрузка СТРОКИ: string (имя переменной) = SSPIW005.Load<string>("(имя файла для загрузки).json"); вид данных надо записывать в <> и т.д КОДЫ ОШИБОК(их надо записывать в переменные при вызове) 0 - Всё прошло успешно 1 - Ошибка сохранения 2 - Ошибка передачи данных(проблема путей) SaveNeW - тоже самое, но сохраняет ошибки в лист last_errors_code, параметр error write принимает true или false LoadNeW - тоже самое, но сохраняет ошибки в лист last_errors_code, параметр error write принимает true или false
+### Установка
+#### Скачивание из Nuget
+```bash
+dotnet add package SSPIW
+```
+#### Сборка из исходников
+```bash
+git clone https://github.com/KestorLab/SSPIW.git && cd SSPIW && dotnet build -c Release
+```
+= "<имя нового файла>";
+### Быстрый старт
+#### Выбор вывода ошибок
+```csharp
+using SSPIW;
+SSPIW.OutputMode = (byte)SSPIW.OutputType.None; // Для отсутствия вывода ошибок
+SSPIW.OutputMode = (byte)SSPIW.OutputType.List; // Вывод ошибок в SSPIW.last_errors_code 
+SSPIW.OutputMode = (byte)SSPIW.OutputType.ConsoleAndList; // Вывод ошибок в SSPIW.last_errors_code и в консоль
+// По умолчанию (byte)OutputType.None
+```
+.
+#### Сохранение int
+```csharp
+using SSPIW;
+int data = 123456;  // Данные
+string path = "<путь>"; // путь к новому файлу
+string fileName = "<имя нового файла>"; 
+SSPIW.Save(fileName, data, path);
+```
+#### Загрузка int 
+```csharp
+using SSPIW;
+string path = "<путь>";
+string fileName = "<имя файла>"
+int data = SSPIW.Load<int>(path, fileName)
+```
