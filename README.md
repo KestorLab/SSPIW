@@ -13,7 +13,6 @@ dotnet add package SSPIW
 ```bash
 git clone https://github.com/KestorLab/SSPIW.git && cd SSPIW && dotnet build -c Release
 ```
-= "<имя нового файла>";
 ### Быстрый старт
 #### Выбор вывода ошибок
 ```csharp
@@ -23,7 +22,6 @@ SSPIW.OutputMode = (byte)SSPIW.OutputType.List; // Вывод ошибок в SS
 SSPIW.OutputMode = (byte)SSPIW.OutputType.ConsoleAndList; // Вывод ошибок в SSPIW.last_errors_code и в консоль
 // По умолчанию (byte)OutputType.None
 ```
-.
 #### Сохранение int
 ```csharp
 using SSPIW;
